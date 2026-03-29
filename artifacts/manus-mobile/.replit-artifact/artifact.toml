@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "Manus AI"
+version = "1.0.0"
+id = "artifacts/manus-mobile"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 21107
+
+[services.development]
+run = "pnpm --filter @workspace/manus-mobile run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/manus-mobile", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/manus-mobile", "run", "serve" ]
+
+[services.env]
+PORT = "21107"
+BASE_PATH = "/"
